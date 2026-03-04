@@ -1,0 +1,25 @@
+@model IEnumerable<EmployeeMvcApp.Models.Employee>
+<h2>Employee List </h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Add Employee</a>
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Department</th>
+    <th>Salary</th>
+    <th>Joining Date</th>
+    <th>Actions</th>
+  </tr>
+  @foreach (var employee in Model)
+  {
+    <tr>
+      <td>@employee.Name</td>
+      <td>@employee.Department</td>
+      <td>@employee.Salary.ToString("C")</td>
+      <td>@employee.JoiningDate.ToShortDateString()</td>
+      <td>
+        <a asp-action="Edit" asp-route-id="@employee.Id" class="btn btn-sm btn-warning">Edit</a>
+        <a asp-action="Delete" asp-route-id="@employee.Id" class="btn btn-sm btn-danger">Delete</a>
+      </td>
+    </tr>
+  }
+</table>
